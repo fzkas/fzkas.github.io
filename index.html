@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milan</title>
+<meta name="description" content="Milan's personal site: projects, links and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  plain, personal, text first
+   IDEA   a well-kept index page: a ruled list of work, like a printed contents page
+   PICTURE the featured projects themselves, large type (and screenshots once added)
+   COLOUR white / near-black, one signal red used only for links and the marker
+   TYPE   Schibsted Grotesk throughout, contrast through weight
+   LAYOUT name and intro left, links right; two featured projects; ruled list of the rest; contact line */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#ecebe8);--soft:light-dark(#5f5f5f,#a3a3a0);--rule:light-dark(#d9d9d9,#333333);--red:light-dark(#d6311b,#ff6a52)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",Helvetica,Arial,sans-serif;overflow-x:clip}
+.page{max-width:1080px;margin:0 auto;padding:clamp(32px,6vw,88px) max(5vw,20px) 48px}
+a{color:var(--red);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+h1,h2,h3{margin:0;font-weight:900;letter-spacing:-.025em;line-height:1.02}
+p{margin:0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 64px;align-items:start;padding-bottom:clamp(40px,6vw,72px);border-bottom:2px solid var(--ink)}
+h1{font-size:clamp(56px,10vw,120px)}
+.intro{margin-top:20px;font-size:clamp(19px,2.2vw,23px);line-height:1.4;max-width:30ch}
+.socials{list-style:none;margin:8px 0 0;padding:0;font-size:17px;line-height:2}
+.socials span{color:var(--soft);display:inline-block;width:5.5em}
+section{padding-top:clamp(40px,6vw,64px)}
+h2{font-size:15px;font-weight:700;letter-spacing:0;margin-bottom:24px;color:var(--soft)}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+.feat article{display:flex;flex-direction:column;gap:12px}
+.feat img{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--rule);margin-bottom:8px}
+.feat h3{font-size:clamp(32px,4vw,44px)}
+.feat h3::before{content:"";display:inline-block;width:.32em;height:.32em;background:var(--red);margin-right:.25em;vertical-align:.2em}
+.feat p{max-width:44ch}
+.feat .what{color:var(--soft);font-size:15px}
+.feat .acts{display:flex;flex-wrap:wrap;gap:4px 20px}
+.list{width:100%;border-collapse:collapse}
+.list td{padding:14px 16px 14px 0;border-top:1px solid var(--rule);vertical-align:baseline}
+.list tr:last-child td{border-bottom:1px solid var(--rule)}
+.list .y{color:var(--soft);white-space:nowrap;width:1%;font-variant-numeric:tabular-nums}
+.list .t{font-weight:700;white-space:nowrap;width:1%}
+.list .d{color:var(--soft)}
+.list .l{white-space:nowrap;text-align:right;padding-right:0}
+.list .l a+a{margin-left:14px}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 64px}
+.about h2{margin:0}
+.about p{max-width:60ch}
+.about p+p{margin-top:14px}
+footer{margin-top:clamp(56px,8vw,96px);padding-top:24px;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
+footer p{font-size:clamp(20px,2.4vw,26px);font-weight:500}
+footer small{color:var(--soft);font-size:14px;align-self:end}
+@media(max-width:760px){.head,.about{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:minmax(0,1fr);gap:40px}}
+@media(max-width:640px){.list tr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;padding:14px 0;border-top:1px solid var(--rule)}.list tr:last-child{border-bottom:1px solid var(--rule)}.list td{border:0!important;padding:0;width:auto!important}.list .d,.list .l{grid-column:1/-1;text-align:left;white-space:normal}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="head">
+    <div>
+      <h1>Milan</h1>
+      <p class="intro">Computer science student in Hungary. I make small tools, mostly for myself, sometimes for friends.</p>
+    </div>
+    <ul class="socials" id="socials"></ul>
+  </header>
+
+  <main>
+    <section>
+      <h2>Selected projects</h2>
+      <div class="feat" id="feat"></div>
+    </section>
+
+    <section>
+      <h2>Everything else</h2>
+      <table class="list"><tbody id="rest"></tbody></table>
+    </section>
+
+    <section class="about">
+      <h2>About</h2>
+      <div>
+        <p>Most of my side projects start because something annoyed me. Workout tracker app exists because i didn't want to pay for extra features. </p>
+        <p>When I'm not at a keyboard I'm, watching anime, reading, or breaking my Linux setup and fixing it again.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Write to me at <a id="mail" href="#"></a></p>
+    <small></small>
+  </footer>
+</div>
+
+<script>
+{
+/* ===== Edit your details here ===== */
+const EMAIL = "fazekasmilanlajos@gmail.com";
+const LINKS = [
+  {name: "LinkedIn ",  handle: "fazekasmilanlajos",  url: "https://www.linkedin.com/in/fazekasmilanlajos"},
+  {name: "GitHub ",    handle: "fzkas",  url: "https://github.com/fzkas"},
+  {name: "X ",         handle: "@mlfzkas", url: "https://x.com/mlfzkas"},
+  {name: "Instagram ", handle: "@your-handle", url: "https://instagram.com/your-handle"}
+];
+/* featured: true shows a project large at the top (pick one or two).
+   image: optional screenshot path, e.g. "img/ridelog.png" */
+const PROJECTS = [
+  {title: "dwm config", year: 2026, featured: true, what: "c",
+   desc: "Inspired by MentalOutlaw and others, I found the urge to build an extremely minimalistic window manager. This is my take on it.",
+   live: "", code: "https://github.com/fzkas/dwm"},
+  {title: "Workout Tracker", featured: true, what: "Completely free and open source workout tracker",
+   desc: "I had enough with paying for subscriptions just because i wanted some extra info about my training habits, so I got Claude to build me an app.",
+   live: "https://github.com/fzkas/workout-tracker"},
+  {title: "", year: 2026, desc: "CachyOS and Hyprland setup, scripted end to end.", code: "https://github.com/your-handle/dotfiles"},
+  {title: " helper", year: 2025, desc: "Crops and inverts scanned negatives in one command.", code: "https://github.com/your-handle/film-helper"},
+  {title: "Budget CLI", year: 2024, desc: "Turns bank CSV exports into a monthly summary.", code: "https://github.com/your-handle/budget"}
+];
+/* ================================== */
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const acts = p => [p.live && `<a href="${esc(p.live)}">Website</a>`, p.code && `<a href="${esc(p.code)}">Code</a>`].filter(Boolean).join("");
+
+document.getElementById("socials").innerHTML = LINKS.map(l =>
+  `<li><span>${esc(l.name)}</span><a href="${esc(l.url)}">${esc(l.handle)}</a></li>`).join("");
+
+document.getElementById("feat").innerHTML = PROJECTS.filter(p => p.featured).map(p => `
+  <article>
+    ${p.image ? `<img src="${esc(p.image)}" alt="Screenshot of ${esc(p.title)}">` : ""}
+    <h3>${esc(p.title)}</h3>
+    <p class="what">Made in ${esc(p.year)} with ${esc(p.what)}</p>
+    <p>${esc(p.desc)}</p>
+    <div class="acts">${acts(p)}</div>
+  </article>`).join("");
+
+document.getElementById("rest").innerHTML = PROJECTS.filter(p => !p.featured).map(p => `
+  <tr><td class="y">${esc(p.year)}</td><td class="t">${esc(p.title)}</td><td class="d">${esc(p.desc)}</td><td class="l">${acts(p)}</td></tr>`).join("");
+
+const m = document.getElementById("mail");
+m.href = "mailto:" + EMAIL;
+m.textContent = EMAIL;
+}
+</script>
+</body>
+</html>

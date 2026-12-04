@@ -1,0 +1,72 @@
+/* VOICE  plain, personal, text first
+   IDEA   a well-kept index page: a ruled list of work, like a printed contents page
+   PICTURE the featured projects themselves, large type (and screenshots once added)
+   COLOUR white / near-black, one signal red used only for links and the marker
+   TYPE   Schibsted Grotesk throughout, contrast through weight
+   LAYOUT name and intro left, links right; two featured projects; ruled list of the rest; contact line */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#ecebe8);--soft:light-dark(#5f5f5f,#a3a3a0);--rule:light-dark(#d9d9d9,#333333);--red:light-dark(#d6311b,#ff6a52)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",Helvetica,Arial,sans-serif;overflow-x:clip}
+.page{max-width:1080px;margin:0 auto;padding:clamp(32px,6vw,88px) max(5vw,20px) 48px}
+a{color:var(--red);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+h1,h2,h3{margin:0;font-weight:900;letter-spacing:-.025em;line-height:1.02}
+p{margin:0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 64px;align-items:start;padding-bottom:clamp(40px,6vw,72px);border-bottom:2px solid var(--ink)}
+h1{font-size:clamp(56px,10vw,120px)}
+.intro{margin-top:20px;font-size:clamp(19px,2.2vw,23px);line-height:1.4;max-width:30ch}
+.socials{list-style:none;margin:8px 0 0;padding:0;font-size:17px;line-height:2}
+.socials span{color:var(--soft);display:inline-block;width:5.5em}
+section{padding-top:clamp(40px,6vw,64px)}
+h2{font-size:15px;font-weight:700;letter-spacing:0;margin-bottom:24px;color:var(--soft)}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+.feat article{display:flex;flex-direction:column;gap:12px}
+.feat img{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--rule);margin-bottom:8px}
+.feat h3{font-size:clamp(32px,4vw,44px)}
+.feat h3::before{content:"";display:inline-block;width:.32em;height:.32em;background:var(--red);margin-right:.25em;vertical-align:.2em}
+.feat p{max-width:44ch}
+.feat .what{color:var(--soft);font-size:15px}
+.feat .acts{display:flex;flex-wrap:wrap;gap:4px 20px}
+.list{width:100%;border-collapse:collapse}
+.list td{padding:14px 16px 14px 0;border-top:1px solid var(--rule);vertical-align:baseline}
+.list tr:last-child td{border-bottom:1px solid var(--rule)}
+.list .y{color:var(--soft);white-space:nowrap;width:1%;font-variant-numeric:tabular-nums}
+.list .t{font-weight:700;white-space:nowrap;width:1%}
+.list .d{color:var(--soft)}
+.list .l{white-space:nowrap;text-align:right;padding-right:0}
+.list .l a+a{margin-left:14px}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 64px}
+.about h2{margin:0}
+.about p{max-width:60ch}
+.about p+p{margin-top:14px}
+footer{margin-top:clamp(56px,8vw,96px);padding-top:24px;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
+footer p{font-size:clamp(20px,2.4vw,26px);font-weight:500}
+footer small{color:var(--soft);font-size:14px;align-self:end}
+@media(max-width:760px){.head,.about{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:minmax(0,1fr);gap:40px}}
+@media(max-width:640px){.list tr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;padding:14px 0;border-top:1px solid var(--rule)}.list tr:last-child{border-bottom:1px solid var(--rule)}.list td{border:0!important;padding:0;width:auto!important}.list .d,.list .l{grid-column:1/-1;text-align:left;white-space:normal}}
+/* Writing list on the homepage */
+.posts{list-style:none;margin:0;padding:0}
+.posts li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 16px;padding:14px 0;border-top:1px solid var(--rule)}
+.posts li:last-child{border-bottom:1px solid var(--rule)}
+.posts time{color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.posts a{font-weight:700;color:var(--ink);text-decoration:none}
+.posts a:hover{color:var(--red);text-decoration:underline}
+.posts p{grid-column:2;color:var(--soft)}
+@media(max-width:640px){.posts li{grid-template-columns:minmax(0,1fr)}.posts p{grid-column:1}}
+/* Post pages */
+.post{max-width:68ch;margin:0 auto}
+.back{display:inline-block;font-weight:700;padding:8px 0;margin-bottom:clamp(32px,6vw,64px)}
+.post h1{font-size:clamp(40px,6vw,60px)}
+.post .date{display:block;margin-top:14px;color:var(--soft)}
+.post .body{margin-top:clamp(28px,4vw,44px);font-size:18px;line-height:1.65}
+.post .body p+p,.post .body ul,.post .body ol,.post .body blockquote{margin-top:1em}
+.post .body h2{font-size:26px;font-weight:900;color:var(--ink);margin:1.6em 0 .5em}
+.post .body blockquote{margin-left:0;padding-left:20px;border-left:3px solid var(--red);color:var(--soft)}
+.post .body img{max-width:100%}
+.post .body code{font-size:.9em;overflow-wrap:anywhere}
+.post .body pre{overflow-x:auto;padding:16px;border:1px solid var(--rule)}
+.draft{padding:14px 18px;border:1px dashed var(--red);color:var(--soft)}
+.post footer p{font-size:18px}
