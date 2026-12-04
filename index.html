@@ -118,8 +118,8 @@ const PROJECTS = [
   {title: "dwm config", year: 2026, featured: true, what: "c",
    desc: "Inspired by MentalOutlaw and others, I found the urge to build an extremely minimalistic window manager. This is my take on it.",
    live: "", code: "https://github.com/fzkas/dwm"},
-  {title: "Workout Tracker", featured: true, desc: "Completely free and open source workout tracker",
-   desc: "I had enough with paying for subscriptions just because i wanted some extra info about my training habits, so I got Claude to build me an app.",
+  {title: "Workout Tracker", featured: true,
+   desc: "A completely free and open source workout tracker. I had enough with paying for subscriptions just because i wanted some extra info about my training habits, so I got Claude to build me an app.",
    code: "https://github.com/fzkas/workout-tracker"}
 ];
 /* Blog posts, newest first. Copy posts/_template.html for a new one. */
@@ -138,7 +138,7 @@ document.getElementById("feat").innerHTML = PROJECTS.filter(p => p.featured).map
   <article>
     ${p.image ? `<img src="${esc(p.image)}" alt="Screenshot of ${esc(p.title)}">` : ""}
     <h3>${esc(p.title)}</h3>
-    <p class="what">Made in ${esc(p.year)} with ${esc(p.what)}</p>
+    ${p.year || p.what ? `<p class="what">Made${p.year ? ` in ${esc(p.year)}` : ""}${p.what ? ` with ${esc(p.what)}` : ""}</p>` : ""}
     <p>${esc(p.desc)}</p>
     <div class="acts">${acts(p)}</div>
   </article>`).join("");
