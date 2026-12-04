@@ -29,8 +29,9 @@ p{margin:0}
 .head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 64px;align-items:start;padding-bottom:clamp(40px,6vw,72px);border-bottom:2px solid var(--ink)}
 h1{font-size:clamp(56px,10vw,120px)}
 .intro{margin-top:20px;font-size:clamp(19px,2.2vw,23px);line-height:1.4;max-width:30ch}
-.socials{list-style:none;margin:8px 0 0;padding:0;font-size:17px;line-height:2}
-.socials span{color:var(--soft);display:inline-block;width:5.5em}
+.socials{list-style:none;margin:8px 0 0;padding:0;font-size:17px;line-height:2;display:grid;grid-template-columns:auto auto;column-gap:20px;justify-content:start}
+.socials li{display:contents}
+.socials span{color:var(--soft)}
 section{padding-top:clamp(40px,6vw,64px)}
 h2{font-size:15px;font-weight:700;letter-spacing:0;margin-bottom:24px;color:var(--soft)}
 .feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
@@ -119,10 +120,7 @@ const PROJECTS = [
    live: "", code: "https://github.com/fzkas/dwm"},
   {title: "Workout Tracker", featured: true, what: "Completely free and open source workout tracker",
    desc: "I had enough with paying for subscriptions just because i wanted some extra info about my training habits, so I got Claude to build me an app.",
-   live: "https://github.com/fzkas/workout-tracker"},
-  {title: "", year: 2026, desc: "CachyOS and Hyprland setup, scripted end to end.", code: "https://github.com/your-handle/dotfiles"},
-  {title: " helper", year: 2025, desc: "Crops and inverts scanned negatives in one command.", code: "https://github.com/your-handle/film-helper"},
-  {title: "Budget CLI", year: 2024, desc: "Turns bank CSV exports into a monthly summary.", code: "https://github.com/your-handle/budget"}
+   code: "https://github.com/fzkas/workout-tracker"}
 ];
 /* Blog posts, newest first. Copy posts/_template.html for a new one. */
 const POSTS = [
